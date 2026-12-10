@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path name="myshare_external_files" path="Download/MyShare/" />
+    <files-path name="myshare_internal_files" path="." />
+    <cache-path name="myshare_cache_files" path="." />
+</paths>
+

@@ -1,0 +1,16 @@
+{
+  "name": "myshare-desktop-companion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency cross-platform Windows & macOS companion for MyShare (UDP 53318 discovery + Dual-protocol TCP/HTTP 53317 + local control UI on 53319).",
+  "type": "module",
+  "main": "server.mjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/protocol.test.mjs"
+  }
+}
+
