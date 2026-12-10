@@ -4,62 +4,125 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MyShare" />
   <title>MyShare — Direct Send &amp; Receive</title>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0f172a;
-      --surface-2: #162038;
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --green: #10b981;
-      --radius: 16px;
+      --bg: #F5F9F7;
+      --bg-secondary: #EBF1EE;
+      --surface: #FFFFFF;
+      --card-elevated: #EDF6F3;
+      --primary: #0B7A6F;
+      --primary-fg: #FFFFFF;
+      --secondary-btn: #EDF2F0;
+      --text: #132220;
+      --text-secondary: #4F635E;
+      --border: #DCE5E1;
+      --success: #157F59;
+      --success-bg: #E2F4EC;
+      --radius: 20px;
+    }
+    .dark {
+      --bg: #101715;
+      --bg-secondary: #151D1A;
+      --surface: #18201E;
+      --card-elevated: #202F2A;
+      --primary: #2EC4A6;
+      --primary-fg: #0D1917;
+      --secondary-btn: #222B28;
+      --text: #EFF5F3;
+      --text-secondary: #9DB0A9;
+      --border: #28332F;
+      --success: #2EC4A6;
+      --success-bg: #17352C;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(1000px 500px at 50% -10%, rgba(59, 130, 246, 0.15), transparent 60%), var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 1.5rem 1rem 3rem;
+      padding: 1.25rem 1rem 3rem;
+      transition: background 0.2s ease, color 0.2s ease;
       -webkit-font-smoothing: antialiased;
     }
-    .app { max-width: 720px; margin: 0 auto; }
+    .app { max-width: 680px; margin: 0 auto; }
+
+    /* Top Bar */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
       margin-bottom: 1.5rem;
-      flex-wrap: wrap;
     }
-    .brand h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.85rem; color: var(--muted); }
-    .tabs {
-      display: inline-flex;
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.78rem; color: var(--text-secondary); }
+    .theme-btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
-    }
-    .tab {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 0.55rem 1.15rem;
-      border-radius: 8px;
+      color: var(--text);
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
       font-weight: 600;
-      font-size: 0.92rem;
       cursor: pointer;
     }
-    .tab.active { background: var(--accent); color: #fff; }
 
+    /* Home Hero Cards */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero-card {
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-align: left;
+    }
+    .hero-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06); }
+    .hero-send {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+    }
+    .hero-receive {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .hero-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .hero-receive .hero-icon {
+      background: var(--card-elevated);
+      color: var(--primary);
+    }
+    .hero-card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .hero-card p { font-size: 0.88rem; opacity: 0.88; }
+
+    /* Panel */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -67,51 +130,64 @@
       padding: 1.5rem;
     }
     .hidden { display: none; }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .panel-head h2 { font-size: 1.2rem; font-weight: 700; }
+    .back-btn {
+      background: var(--secondary-btn);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
     .dropzone {
       border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 2rem 1rem;
+      background: var(--card-elevated);
+      border-radius: 14px;
+      padding: 1.75rem 1rem;
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
-    .dropzone:hover, .dropzone.drag {
-      border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.06);
-    }
-    .dropzone strong { display: block; font-size: 1.05rem; margin-bottom: 0.25rem; }
-    .dropzone span { color: var(--muted); font-size: 0.88rem; }
+    .dropzone.drag { border-color: var(--primary); }
+    .dropzone strong { display: block; font-size: 1rem; margin-bottom: 0.25rem; }
+    .dropzone span { color: var(--text-secondary); font-size: 0.85rem; }
 
-    label { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 600; margin: 1rem 0 0.4rem; }
+    label { display: block; font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; margin: 0.9rem 0 0.35rem; }
     textarea {
       width: 100%;
-      min-height: 82px;
-      background: var(--surface-2);
+      min-height: 76px;
+      background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 0.7rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       resize: vertical;
     }
-    .row { display: flex; gap: 0.65rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .row { display: flex; gap: 0.6rem; margin-top: 0.75rem; flex-wrap: wrap; }
     .btn {
-      background: var(--accent);
-      color: #fff;
+      background: var(--primary);
+      color: var(--primary-fg);
       border: none;
       padding: 0.65rem 1.1rem;
-      border-radius: 10px;
+      border-radius: 12px;
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
     }
-    .btn:hover { background: var(--accent-hover); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-secondary {
-      background: var(--surface-2);
+      background: var(--secondary-btn);
       border: 1px solid var(--border);
       color: var(--text);
     }
@@ -119,51 +195,70 @@
     .status {
       margin-top: 1rem;
       padding: 0.75rem 1rem;
-      border-radius: 10px;
-      background: var(--surface-2);
+      border-radius: 12px;
+      background: var(--bg-secondary);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--muted);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
     }
-    .status.ok { border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
+    .status.ok { background: var(--success-bg); color: var(--success); border-color: transparent; font-weight: 600; }
+    progress { width: 100%; height: 8px; margin-top: 0.75rem; border-radius: 999px; }
 
-    progress {
-      width: 100%;
-      height: 8px;
-      margin-top: 0.75rem;
-      border-radius: 999px;
-      overflow: hidden;
-    }
     .file-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
       padding: 0.75rem 1rem;
-      background: var(--surface-2);
+      background: var(--card-elevated);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       margin-top: 0.75rem;
       font-size: 0.9rem;
     }
-    .file-item a { color: #60a5fa; font-weight: 600; text-decoration: none; }
+    .file-item a { color: var(--primary); font-weight: 700; text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
       <div class="brand">
-        <h1>MyShare</h1>
-        <p>Direct Peer-to-Peer Send &amp; Receive (Android, iOS, Windows, macOS)</p>
+        <div class="logo">M</div>
+        <div>
+          <h1>MyShare</h1>
+          <p>Android • iOS • Windows • macOS</p>
+        </div>
       </div>
-      <div class="tabs" role="tablist">
-        <button class="tab active" id="tabSend" onclick="switchTab('send')">Send</button>
-        <button class="tab" id="tabRecv" onclick="switchTab('recv')">Receive</button>
-      </div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Dark</button>
     </header>
 
-    <!-- SEND PANEL -->
-    <section id="panelSend" class="card">
+    <!-- HOME VIEW -->
+    <main id="viewHome">
+      <div class="hero-grid">
+        <button class="hero-card hero-send" onclick="showView('send')">
+          <div class="hero-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+          <h2>Send</h2>
+          <p>Share photos, videos, APKs, or documents directly.</p>
+        </button>
+
+        <button class="hero-card hero-receive" onclick="showView('recv')">
+          <div class="hero-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <h2>Receive</h2>
+          <p>Accept files peer-to-peer in your browser.</p>
+        </button>
+      </div>
+    </main>
+
+    <!-- SEND VIEW -->
+    <section id="viewSend" class="card hidden">
+      <div class="panel-head">
+        <h2>Send Files</h2>
+        <button class="back-btn" onclick="showView('home')">← Home</button>
+      </div>
+
       <div class="dropzone" id="dropzone" onclick="fileInput.click()">
         <strong>Tap or Drop Files to Send</strong>
         <span id="selectedInfo">No file selected</span>
@@ -178,18 +273,23 @@
       <label for="offerOut">Share this code with the Receiver:</label>
       <textarea id="offerOut" readonly placeholder="Select a file and click 'Create Share Code'..."></textarea>
 
-      <label for="answerIn">Paste Receiver's Reply Code here:</label>
+      <label for="answerIn">Paste Receiver's Reply Code:</label>
       <textarea id="answerIn" placeholder="Paste the reply code from the receiving device..."></textarea>
       <div class="row">
-        <button class="btn" id="btnConnectSend" onclick="connectAndSend()">2. Connect &amp; Send</button>
+        <button class="btn" onclick="connectAndSend()">2. Connect &amp; Send</button>
       </div>
 
       <div class="status" id="sendStatus">Select file(s) to begin.</div>
       <progress id="sendProgress" value="0" max="100" class="hidden"></progress>
     </section>
 
-    <!-- RECEIVE PANEL -->
-    <section id="panelRecv" class="card hidden">
+    <!-- RECEIVE VIEW -->
+    <section id="viewRecv" class="card hidden">
+      <div class="panel-head">
+        <h2>Receive Files</h2>
+        <button class="back-btn" onclick="showView('home')">← Home</button>
+      </div>
+
       <label for="offerIn">1. Paste Sender's Share Code:</label>
       <textarea id="offerIn" placeholder="Paste the share code from the sending device..."></textarea>
       <div class="row">
@@ -210,15 +310,18 @@
     const CHUNK_SIZE = 16384;
     let sendPc, sendChannel, selectedFiles = [];
     let recvPc;
-
     const fileInput = document.getElementById("fileInput");
     const dropzone = document.getElementById("dropzone");
 
-    function switchTab(mode) {
-      document.getElementById("tabSend").classList.toggle("active", mode === "send");
-      document.getElementById("tabRecv").classList.toggle("active", mode === "recv");
-      document.getElementById("panelSend").classList.toggle("hidden", mode !== "send");
-      document.getElementById("panelRecv").classList.toggle("hidden", mode !== "recv");
+    function toggleTheme() {
+      const dark = document.body.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = dark ? "Light" : "Dark";
+    }
+
+    function showView(view) {
+      document.getElementById("viewHome").classList.toggle("hidden", view !== "home");
+      document.getElementById("viewSend").classList.toggle("hidden", view !== "send");
+      document.getElementById("viewRecv").classList.toggle("hidden", view !== "recv");
     }
 
     function setFiles(files) {
@@ -267,8 +370,7 @@
     async function connectAndSend() {
       const raw = document.getElementById("answerIn").value.trim();
       if (!raw || !sendPc) return;
-      const answer = JSON.parse(atob(raw));
-      await sendPc.setRemoteDescription(answer);
+      await sendPc.setRemoteDescription(JSON.parse(atob(raw)));
       document.getElementById("sendStatus").textContent = "Connecting peer-to-peer...";
     }
 
@@ -283,8 +385,7 @@
         sendChannel.send(JSON.stringify({ type: "meta", name: file.name, size: file.size }));
         let offset = 0;
         while (offset < file.size) {
-          const slice = file.slice(offset, offset + CHUNK_SIZE);
-          const buf = await slice.arrayBuffer();
+          const buf = await file.slice(offset, offset + CHUNK_SIZE).arrayBuffer();
           while (sendChannel.bufferedAmount > 1024 * 512) {
             await new Promise((r) => setTimeout(r, 20));
           }
@@ -302,10 +403,7 @@
       if (!raw) return;
       recvPc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
 
-      let currentMeta = null;
-      let chunks = [];
-      let receivedBytes = 0;
-
+      let currentMeta = null, chunks = [], receivedBytes = 0;
       recvPc.ondatachannel = (ev) => {
         const ch = ev.channel;
         ch.binaryType = "arraybuffer";
@@ -326,8 +424,7 @@
               receivedBytes = 0;
               status.textContent = `Receiving ${info.name}...`;
             } else if (info.type === "done" && currentMeta) {
-              const blob = new Blob(chunks);
-              const url = URL.createObjectURL(blob);
+              const url = URL.createObjectURL(new Blob(chunks));
               const item = document.createElement("div");
               item.className = "file-item";
               item.innerHTML = `<span>${currentMeta.name}</span><a href="${url}" download="${currentMeta.name}">Download</a>`;
@@ -342,8 +439,7 @@
         };
       };
 
-      const offer = JSON.parse(atob(raw));
-      await recvPc.setRemoteDescription(offer);
+      await recvPc.setRemoteDescription(JSON.parse(atob(raw)));
       const answer = await recvPc.createAnswer();
       await recvPc.setLocalDescription(answer);
       await waitIceComplete(recvPc);
