@@ -135,7 +135,7 @@
         <div>
           <span class="tag">Node.js 18+ or Browser</span>
           <h2>Windows</h2>
-          <p>Run <code>MyShare-Windows.bat</code> for auto-discovery + desktop UI on <code>127.0.0.1:53319</code>.</p>
+          <p>Run <code>desktop-companion\start-windows.bat</code> for auto-discovery + desktop UI on <code>127.0.0.1:53319</code>.</p>
         </div>
         <a class="btn btn-secondary" href="#how-it-works">How to Connect</a>
       </article>
@@ -144,7 +144,7 @@
         <div>
           <span class="tag">Node.js 18+ or Safari</span>
           <h2>macOS</h2>
-          <p>Double-click <code>MyShare-macOS.command</code> for auto-discovery + desktop UI on <code>127.0.0.1:53319</code>.</p>
+          <p>Run <code>./desktop-companion/start-mac.sh</code> for auto-discovery + desktop UI on <code>127.0.0.1:53319</code>.</p>
         </div>
         <a class="btn btn-secondary" href="#how-it-works">How to Connect</a>
       </article>
@@ -171,7 +171,7 @@
     <section id="android-setup" class="how-it-works">
       <h2>Quick Build &amp; Run</h2>
       <p style="color: var(--muted); font-size: 0.95rem;">
-        From the repository root: run <code>MyShare-Android.bat</code> (Android), <code>MyShare-Windows.bat</code> (Windows), or <code>MyShare-macOS.command</code> (macOS).
+        Build Android in <code>android-native/</code> with <code>gradlew.bat :app:assembleDebug</code>, or run the desktop companion from <code>desktop-companion/</code>.
         All received files are SHA-256 verified and saved locally.
       </p>
     </section>
