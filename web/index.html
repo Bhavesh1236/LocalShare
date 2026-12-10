@@ -36,9 +36,8 @@
         </div>
       </div>
       <button class="nav-item active" data-sec="home" onclick="nav('home')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</span></button>
-      <button class="nav-item" data-sec="nearby" onclick="nav('nearby')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>Nearby Devices</span></button>
-      <button class="nav-item" data-sec="send" onclick="nav('send')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send Files</span></button>
-      <button class="nav-item" data-sec="recv" onclick="nav('recv')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Receive Files</span></button>
+      <button class="nav-item" data-sec="send" onclick="nav('send')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send</span></button>
+      <button class="nav-item" data-sec="recv" onclick="nav('recv')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Receive</span></button>
       <button class="nav-item" data-sec="chat" onclick="nav('chat')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</span><span class="badge hidden" id="unreadBadge">0</span></button>
       <button class="nav-item" data-sec="history" onclick="nav('history')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>History</span></button>
       <button class="nav-item" data-sec="settings" onclick="nav('settings')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</span></button>
@@ -277,10 +276,10 @@
   <!-- Mobile Bottom Nav -->
   <nav class="mobile-nav">
     <button class="active" data-sec="home" onclick="nav('home')">Home</button>
-    <button data-sec="nearby" onclick="nav('nearby')">Devices</button>
+    <button data-sec="send" onclick="nav('send')">Send</button>
+    <button data-sec="recv" onclick="nav('recv')">Receive</button>
     <button data-sec="chat" onclick="nav('chat')">Chat</button>
-    <button data-sec="history" onclick="nav('history')">History</button>
-    <button data-sec="settings" onclick="nav('settings')">Profile</button>
+    <button data-sec="settings" onclick="nav('settings')">Settings</button>
   </nav>
 
   <!-- First-Time Profile Modal -->
