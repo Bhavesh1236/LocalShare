@@ -6,14 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MyShare" />
-  <title>MyShare — Offline Cross-Platform LAN File Sharing</title>
+  <title>MyShare — Direct Send &amp; Receive</title>
   <style>
     :root {
       --bg: #070b14;
       --surface: #0f172a;
       --surface-2: #162038;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-hover: rgba(96, 165, 250, 0.45);
+      --border: rgba(148, 163, 184, 0.18);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #3b82f6;
@@ -22,357 +21,345 @@
       --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(1200px 600px at 50% -10%, rgba(59, 130, 246, 0.14), transparent 60%), var(--bg);
+      background: radial-gradient(1000px 500px at 50% -10%, rgba(59, 130, 246, 0.15), transparent 60%), var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 2.5rem 1.25rem 4rem;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
       -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1040px; margin: 0 auto; }
-
-    /* Header / Hero */
-    header { text-align: center; padding: 1rem 0 3rem; }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(16, 185, 129, 0.12);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      margin-bottom: 1.25rem;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
-    h1 {
-      font-size: clamp(2.25rem, 5vw, 3.5rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.9rem;
-    }
-    .subtitle {
-      color: var(--muted);
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      max-width: 640px;
-      margin: 0 auto 2rem;
-    }
-    .hero-actions {
+    .app { max-width: 720px; margin: 0 auto; }
+    header {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.7rem 1.25rem;
-      border-radius: 10px;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .brand h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
       font-weight: 600;
       font-size: 0.92rem;
-      border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
     }
-    .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-secondary {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .btn-secondary:hover {
-      background: var(--surface-2);
-      border-color: var(--border-hover);
-    }
+    .tab.active { background: var(--accent); color: #fff; }
 
-    /* Platform Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1rem;
-    }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-    }
-    .icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(59, 130, 246, 0.12);
-      color: #60a5fa;
-      display: grid;
-      place-items: center;
-    }
-    .tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-    }
-    .card h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.45rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .hidden { display: none; }
 
-    /* Sections */
-    .panel {
-      margin-top: 2.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
-    }
-    .panel h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
       margin-bottom: 1.25rem;
     }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.06);
     }
-    .step {
+    .dropzone strong { display: block; font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .dropzone span { color: var(--muted); font-size: 0.88rem; }
+
+    label { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 600; margin: 1rem 0 0.4rem; }
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+    .row { display: flex; gap: 0.65rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
+      color: var(--text);
     }
-    .step-num {
-      display: inline-grid;
-      place-items: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: rgba(59, 130, 246, 0.18);
-      color: #60a5fa;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-    .step strong { display: block; margin-bottom: 0.35rem; font-size: 1rem; }
-    .step span { color: var(--muted); font-size: 0.9rem; }
 
-    /* Code / Copyable Command */
-    .cmd-list { display: grid; gap: 0.75rem; margin-top: 1rem; }
-    .cmd-row {
+    .status {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .status.ok { border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
+
+    progress {
+      width: 100%;
+      height: 8px;
+      margin-top: 0.75rem;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .file-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.75rem 1rem;
-      flex-wrap: wrap;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
     }
-    .cmd-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; min-width: 90px; }
-    .cmd-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      word-break: break-all;
-      flex: 1;
-    }
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.35rem 0.75rem;
-      border-radius: 7px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background: rgba(255, 255, 255, 0.12); }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 0.15rem 0.4rem;
-      border-radius: 5px;
-      font-size: 0.86em;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 3rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    @media (max-width: 600px) {
-      .panel { padding: 1.35rem; }
-      body { padding-top: 1.5rem; }
-    }
+    .file-item a { color: #60a5fa; font-weight: 600; text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app">
     <header>
-      <div class="pill"><span class="dot"></span> 100% Offline • Local Wi-Fi / Hotspot • Zero Cloud</div>
-      <h1>MyShare</h1>
-      <p class="subtitle">
-        Share photos, videos, APKs, and documents at full LAN speed across
-        <strong>Android, iOS, Windows, and macOS</strong> — no internet or cloud uploads required.
-      </p>
-      <div class="hero-actions">
-        <a class="btn" href="#how-it-works">How It Works</a>
-        <a class="btn btn-secondary" href="#quick-commands">Quick Commands</a>
+      <div class="brand">
+        <h1>MyShare</h1>
+        <p>Direct Peer-to-Peer Send &amp; Receive (Android, iOS, Windows, macOS)</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tabSend" onclick="switchTab('send')">Send</button>
+        <button class="tab" id="tabRecv" onclick="switchTab('recv')">Receive</button>
       </div>
     </header>
 
-    <section class="grid">
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            </div>
-            <span class="tag">Native App</span>
-          </div>
-          <h2>Android</h2>
-          <p>Full Send, Receive, Nearby Discovery, QR Pairing, and built-in Browser Portal server.</p>
-        </div>
-        <a class="btn" href="#quick-commands">Setup Android</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            </div>
-            <span class="tag">Zero Install</span>
-          </div>
-          <h2>iOS (iPhone / iPad)</h2>
-          <p>Scan the QR code or open <code>http://&lt;device-ip&gt;:53317</code> in Safari. Tap Share → Add to Home Screen.</p>
-        </div>
-        <a class="btn btn-secondary" href="#how-it-works">How to Connect</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-            <span class="tag">Node.js 18+ or Browser</span>
-          </div>
-          <h2>Windows</h2>
-          <p>Run <code>desktop-companion\start-windows.bat</code> for auto-discovery + UI on <code>127.0.0.1:53319</code>.</p>
-        </div>
-        <a class="btn btn-secondary" href="#quick-commands">Run on Windows</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-            </div>
-            <span class="tag">Node.js 18+ or Safari</span>
-          </div>
-          <h2>macOS</h2>
-          <p>Run <code>./desktop-companion/start-mac.sh</code> for auto-discovery + UI on <code>127.0.0.1:53319</code>.</p>
-        </div>
-        <a class="btn btn-secondary" href="#quick-commands">Run on macOS</a>
-      </article>
-    </section>
-
-    <section id="how-it-works" class="panel">
-      <h2>How Offline Sharing Works</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <strong>Same Wi-Fi or Hotspot</strong>
-          <span>Connect your devices to the same Wi-Fi router or mobile hotspot. No internet needed.</span>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <strong>Open MyShare</strong>
-          <span>Start MyShare on Android, Windows, or macOS. Discovery runs automatically on UDP <code>53318</code>.</span>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <strong>Send or Scan QR</strong>
-          <span>Send directly between apps, or open <code>http://&lt;device-ip&gt;:53317</code> from iOS Safari or any browser.</span>
-        </div>
+    <!-- SEND PANEL -->
+    <section id="panelSend" class="card">
+      <div class="dropzone" id="dropzone" onclick="fileInput.click()">
+        <strong>Tap or Drop Files to Send</strong>
+        <span id="selectedInfo">No file selected</span>
       </div>
-    </section>
+      <input type="file" id="fileInput" class="hidden" multiple />
 
-    <section id="quick-commands" class="panel">
-      <h2>Quick Build &amp; Run</h2>
-      <p style="color: var(--muted); font-size: 0.92rem;">
-        All received files are SHA-256 verified and saved locally to <code>~/Downloads/MyShare</code>.
-      </p>
-      <div class="cmd-list">
-        <div class="cmd-row">
-          <span class="cmd-label">Android</span>
-          <span class="cmd-code">cd android-native &amp;&amp; .\gradlew.bat :app:assembleDebug</span>
-          <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
-        </div>
-        <div class="cmd-row">
-          <span class="cmd-label">Windows</span>
-          <span class="cmd-code">desktop-companion\start-windows.bat</span>
-          <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
-        </div>
-        <div class="cmd-row">
-          <span class="cmd-label">macOS</span>
-          <span class="cmd-code">./desktop-companion/start-mac.sh</span>
-          <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
-        </div>
+      <div class="row">
+        <button class="btn" id="btnCreateOffer" onclick="createOffer()" disabled>1. Create Share Code</button>
+        <button class="btn btn-secondary" id="btnCopyOffer" onclick="copyText('offerOut', this)" disabled>Copy Code</button>
       </div>
+
+      <label for="offerOut">Share this code with the Receiver:</label>
+      <textarea id="offerOut" readonly placeholder="Select a file and click 'Create Share Code'..."></textarea>
+
+      <label for="answerIn">Paste Receiver's Reply Code here:</label>
+      <textarea id="answerIn" placeholder="Paste the reply code from the receiving device..."></textarea>
+      <div class="row">
+        <button class="btn" id="btnConnectSend" onclick="connectAndSend()">2. Connect &amp; Send</button>
+      </div>
+
+      <div class="status" id="sendStatus">Select file(s) to begin.</div>
+      <progress id="sendProgress" value="0" max="100" class="hidden"></progress>
     </section>
 
-    <footer>
-      MyShare (<code>com.GonixStudio.MyShare</code>) — Private, local-only file sharing.
-    </footer>
+    <!-- RECEIVE PANEL -->
+    <section id="panelRecv" class="card hidden">
+      <label for="offerIn">1. Paste Sender's Share Code:</label>
+      <textarea id="offerIn" placeholder="Paste the share code from the sending device..."></textarea>
+      <div class="row">
+        <button class="btn" onclick="acceptOffer()">2. Generate Reply Code</button>
+        <button class="btn btn-secondary" id="btnCopyAnswer" onclick="copyText('answerOut', this)" disabled>Copy Reply Code</button>
+      </div>
+
+      <label for="answerOut">Send this Reply Code back to the Sender:</label>
+      <textarea id="answerOut" readonly placeholder="Reply code will appear here..."></textarea>
+
+      <div class="status" id="recvStatus">Waiting for sender code...</div>
+      <progress id="recvProgress" value="0" max="100" class="hidden"></progress>
+      <div id="receivedFiles"></div>
+    </section>
   </div>
 
   <script>
-    function copyCmd(btn) {
-      const code = btn.previousElementSibling.textContent.trim();
-      navigator.clipboard.writeText(code).then(() => {
+    const CHUNK_SIZE = 16384;
+    let sendPc, sendChannel, selectedFiles = [];
+    let recvPc;
+
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+
+    function switchTab(mode) {
+      document.getElementById("tabSend").classList.toggle("active", mode === "send");
+      document.getElementById("tabRecv").classList.toggle("active", mode === "recv");
+      document.getElementById("panelSend").classList.toggle("hidden", mode !== "send");
+      document.getElementById("panelRecv").classList.toggle("hidden", mode !== "recv");
+    }
+
+    function setFiles(files) {
+      selectedFiles = Array.from(files);
+      if (!selectedFiles.length) return;
+      const totalMB = (selectedFiles.reduce((a, f) => a + f.size, 0) / (1024 * 1024)).toFixed(2);
+      document.getElementById("selectedInfo").textContent = `${selectedFiles.length} file(s) • ${totalMB} MB`;
+      document.getElementById("btnCreateOffer").disabled = false;
+      document.getElementById("sendStatus").textContent = "Ready. Click '1. Create Share Code'.";
+    }
+
+    fileInput.addEventListener("change", (e) => setFiles(e.target.files));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("drag"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("drag");
+      setFiles(e.dataTransfer.files);
+    });
+
+    function waitIceComplete(pc) {
+      return new Promise((resolve) => {
+        if (pc.iceGatheringState === "complete") return resolve();
+        pc.addEventListener("icegatheringstatechange", () => {
+          if (pc.iceGatheringState === "complete") resolve();
+        });
+        setTimeout(resolve, 2500);
+      });
+    }
+
+    async function createOffer() {
+      sendPc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+      sendChannel = sendPc.createDataChannel("myshare");
+      sendChannel.binaryType = "arraybuffer";
+      sendChannel.onopen = () => startSending();
+
+      const offer = await sendPc.createOffer();
+      await sendPc.setLocalDescription(offer);
+      await waitIceComplete(sendPc);
+
+      document.getElementById("offerOut").value = btoa(JSON.stringify(sendPc.localDescription));
+      document.getElementById("btnCopyOffer").disabled = false;
+      document.getElementById("sendStatus").textContent = "Share code ready! Send it to the receiver and paste their reply code below.";
+    }
+
+    async function connectAndSend() {
+      const raw = document.getElementById("answerIn").value.trim();
+      if (!raw || !sendPc) return;
+      const answer = JSON.parse(atob(raw));
+      await sendPc.setRemoteDescription(answer);
+      document.getElementById("sendStatus").textContent = "Connecting peer-to-peer...";
+    }
+
+    async function startSending() {
+      const status = document.getElementById("sendStatus");
+      const prog = document.getElementById("sendProgress");
+      prog.classList.remove("hidden");
+      status.classList.add("ok");
+
+      for (const file of selectedFiles) {
+        status.textContent = `Sending ${file.name}...`;
+        sendChannel.send(JSON.stringify({ type: "meta", name: file.name, size: file.size }));
+        let offset = 0;
+        while (offset < file.size) {
+          const slice = file.slice(offset, offset + CHUNK_SIZE);
+          const buf = await slice.arrayBuffer();
+          while (sendChannel.bufferedAmount > 1024 * 512) {
+            await new Promise((r) => setTimeout(r, 20));
+          }
+          sendChannel.send(buf);
+          offset += buf.byteLength;
+          prog.value = Math.round((offset / file.size) * 100);
+        }
+        sendChannel.send(JSON.stringify({ type: "done" }));
+      }
+      status.textContent = `Sent ${selectedFiles.length} file(s) successfully!`;
+    }
+
+    async function acceptOffer() {
+      const raw = document.getElementById("offerIn").value.trim();
+      if (!raw) return;
+      recvPc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+
+      let currentMeta = null;
+      let chunks = [];
+      let receivedBytes = 0;
+
+      recvPc.ondatachannel = (ev) => {
+        const ch = ev.channel;
+        ch.binaryType = "arraybuffer";
+        const status = document.getElementById("recvStatus");
+        const prog = document.getElementById("recvProgress");
+
+        ch.onopen = () => {
+          status.classList.add("ok");
+          status.textContent = "Connected! Waiting for files...";
+          prog.classList.remove("hidden");
+        };
+        ch.onmessage = (msg) => {
+          if (typeof msg.data === "string") {
+            const info = JSON.parse(msg.data);
+            if (info.type === "meta") {
+              currentMeta = info;
+              chunks = [];
+              receivedBytes = 0;
+              status.textContent = `Receiving ${info.name}...`;
+            } else if (info.type === "done" && currentMeta) {
+              const blob = new Blob(chunks);
+              const url = URL.createObjectURL(blob);
+              const item = document.createElement("div");
+              item.className = "file-item";
+              item.innerHTML = `<span>${currentMeta.name}</span><a href="${url}" download="${currentMeta.name}">Download</a>`;
+              document.getElementById("receivedFiles").appendChild(item);
+              status.textContent = `Received ${currentMeta.name}!`;
+            }
+          } else {
+            chunks.push(msg.data);
+            receivedBytes += msg.data.byteLength;
+            if (currentMeta) prog.value = Math.round((receivedBytes / currentMeta.size) * 100);
+          }
+        };
+      };
+
+      const offer = JSON.parse(atob(raw));
+      await recvPc.setRemoteDescription(offer);
+      const answer = await recvPc.createAnswer();
+      await recvPc.setLocalDescription(answer);
+      await waitIceComplete(recvPc);
+
+      document.getElementById("answerOut").value = btoa(JSON.stringify(recvPc.localDescription));
+      document.getElementById("btnCopyAnswer").disabled = false;
+      document.getElementById("recvStatus").textContent = "Reply code ready! Send it back to the sender.";
+    }
+
+    function copyText(id, btn) {
+      const val = document.getElementById(id).value;
+      if (!val) return;
+      navigator.clipboard.writeText(val).then(() => {
+        const old = btn.textContent;
         btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+        setTimeout(() => { btn.textContent = old; }, 1500);
       });
     }
   </script>
