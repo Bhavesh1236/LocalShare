@@ -501,3 +501,4 @@ applySettings();
 renderDevices();
 renderHomeHistory();
 renderChat();
+
