@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MyShare" />
+  <title>MyShare — Offline Cross-Platform LAN File Sharing</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2b;
+      --border: #232f4b;
+      --text: #e6edf7;
+      --muted: #9aa8c7;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 3rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.75rem; }
+    .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0 auto; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.06);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.05); }
+    .how-it-works {
+      margin-top: 3rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+    .how-it-works h2 { margin-bottom: 1rem; font-size: 1.35rem; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .step strong { display: block; margin-bottom: 0.25rem; color: #fff; }
+    .step span { color: var(--muted); font-size: 0.92rem; }
+    footer { text-align: center; margin-top: 3rem; color: var(--muted); font-size: 0.85rem; }
+    code { background: rgba(255,255,255,0.08); padding: 0.15rem 0.4rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">100% Offline • Local Wi-Fi / Hotspot • Zero Cloud</div>
+      <h1>MyShare</h1>
+      <p class="subtitle">
+        Share photos, videos, APKs, and documents at full LAN speed across
+        <strong>Android, iOS, Windows, and macOS</strong> — no internet or cloud uploads required.
+      </p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <span class="tag">Native App</span>
+          <h2>Android</h2>
+          <p>Full Send, Receive, Nearby Discovery, QR Pairing, and Browser Portal server.</p>
+        </div>
+        <a class="btn" href="#android-setup">Setup Android</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Zero Install</span>
+          <h2>iOS (iPhone / iPad)</h2>
+          <p>Scan the QR code or open <code>http://&lt;device-ip&gt;:53317</code> in Safari. Tap Share → Add to Home Screen.</p>
+        </div>
+        <a class="btn btn-secondary" href="#how-it-works">How to Connect</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Node.js 18+ or Browser</span>
+          <h2>Windows</h2>
+          <p>Run <code>MyShare-Windows.bat</code> for auto-discovery + desktop UI on <code>127.0.0.1:53319</code>.</p>
+        </div>
+        <a class="btn btn-secondary" href="#how-it-works">How to Connect</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Node.js 18+ or Safari</span>
+          <h2>macOS</h2>
+          <p>Double-click <code>MyShare-macOS.command</code> for auto-discovery + desktop UI on <code>127.0.0.1:53319</code>.</p>
+        </div>
+        <a class="btn btn-secondary" href="#how-it-works">How to Connect</a>
+      </article>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+      <h2>How Offline Sharing Works</h2>
+      <div class="steps">
+        <div class="step">
+          <strong>1. Same Wi-Fi or Hotspot</strong>
+          <span>Connect your devices to the same Wi-Fi router or mobile hotspot. No internet needed.</span>
+        </div>
+        <div class="step">
+          <strong>2. Open MyShare</strong>
+          <span>Start MyShare on Android, Windows, or macOS. Discovery runs automatically on UDP <code>53318</code>.</span>
+        </div>
+        <div class="step">
+          <strong>3. Send or Scan QR</strong>
+          <span>Send directly between apps, or open <code>http://&lt;device-ip&gt;:53317</code> from iOS Safari or any browser.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="android-setup" class="how-it-works">
+      <h2>Quick Build &amp; Run</h2>
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        From the repository root: run <code>MyShare-Android.bat</code> (Android), <code>MyShare-Windows.bat</code> (Windows), or <code>MyShare-macOS.command</code> (macOS).
+        All received files are SHA-256 verified and saved locally.
+      </p>
+    </section>
+
+    <footer>
+      MyShare (`com.GonixStudio.MyShare`) — Private, local-only file sharing.
+    </footer>
+  </div>
+</body>
+</html>
