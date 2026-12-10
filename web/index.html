@@ -3,377 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563EB" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LocalShare" />
   <title>LocalShare — Offline LAN File Sharing &amp; Chat</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B7A6F'/%3E%3Cpath d='M9 17l7-7 7 7M16 10v13' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #F5F9F7;
-      --bg-secondary: #EBF1EE;
-      --surface: #FFFFFF;
-      --card-elevated: #EDF6F3;
-      --primary: #0B7A6F;
-      --primary-fg: #FFFFFF;
-      --secondary-btn: #EDF2F0;
-      --text: #132220;
-      --text-secondary: #4F635E;
-      --border: #DCE5E1;
-      --success: #157F59;
-      --success-bg: #E2F4EC;
-      --warning: #C86A08;
-      --warning-bg: #FEF3C7;
-      --error: #C73842;
-      --error-bg: #FDECEF;
-      --radius: 18px;
-    }
-    .dark {
-      --bg: #101715;
-      --bg-secondary: #151D1A;
-      --surface: #18201E;
-      --card-elevated: #202F2A;
-      --primary: #2EC4A6;
-      --primary-fg: #0D1917;
-      --secondary-btn: #222B28;
-      --text: #EFF5F3;
-      --text-secondary: #9DB0A9;
-      --border: #28332F;
-      --success: #2EC4A6;
-      --success-bg: #17352C;
-      --warning: #F59E0B;
-      --warning-bg: #3B280C;
-      --error: #F87171;
-      --error-bg: #3B181C;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      transition: background 0.2s ease, color 0.2s ease;
-      -webkit-font-smoothing: antialiased;
-    }
-    .layout {
-      display: flex;
-      min-height: 100vh;
-    }
-    /* Sidebar (Desktop) */
-    aside {
-      width: 240px;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 1.25rem 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.25rem 0.5rem 1rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 0.5rem;
-    }
-    .logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--primary);
-      color: var(--primary-fg);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-    }
-    .brand h1 { font-size: 1.15rem; font-weight: 700; }
-    .brand p { font-size: 0.72rem; color: var(--text-secondary); }
-
-    .nav-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      padding: 0.65rem 0.85rem;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .nav-btn:hover { background: var(--bg-secondary); color: var(--text); }
-    .nav-btn.active { background: var(--card-elevated); color: var(--primary); }
-    .badge {
-      background: var(--primary);
-      color: var(--primary-fg);
-      font-size: 0.72rem;
-      padding: 0.1rem 0.45rem;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    main {
-      flex: 1;
-      padding: 1.5rem;
-      max-width: 960px;
-      margin: 0 auto;
-      width: 100%;
-      padding-bottom: 5rem;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-    }
-    .device-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
-    .dot.off { background: var(--text-secondary); }
-
-    .hidden { display: none !important; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      margin-bottom: 1rem;
-    }
-    .card h2 { font-size: 1.15rem; margin-bottom: 0.75rem; }
-    .muted { color: var(--text-secondary); font-size: 0.88rem; }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .hero-card {
-      border-radius: var(--radius);
-      padding: 1.4rem;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.15s ease;
-    }
-    .hero-card:hover { transform: translateY(-2px); }
-    .hero-send { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
-    .hero-recv { background: var(--surface); color: var(--text); }
-    .hero-card h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
-    .hero-card p { font-size: 0.86rem; opacity: 0.88; }
-
-    .btn {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border: none;
-      padding: 0.6rem 1rem;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sec {
-      background: var(--secondary-btn);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-danger { background: var(--error); color: #fff; }
-    .row { display: flex; gap: 0.55rem; flex-wrap: wrap; align-items: center; margin-top: 0.65rem; }
-
-    input[type="text"], textarea, select {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.6rem 0.75rem;
-      font-size: 0.88rem;
-      margin-top: 0.35rem;
-    }
-    textarea { min-height: 70px; font-family: ui-monospace, monospace; font-size: 0.78rem; }
-    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-top: 0.85rem; }
-
-    .dropzone {
-      border: 2px dashed var(--border);
-      background: var(--card-elevated);
-      border-radius: 14px;
-      padding: 1.6rem 1rem;
-      text-align: center;
-      cursor: pointer;
-    }
-    .dropzone.drag { border-color: var(--primary); }
-
-    .list-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.75rem 0.9rem;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-top: 0.6rem;
-      font-size: 0.88rem;
-      flex-wrap: wrap;
-    }
-    progress { width: 100%; height: 8px; margin-top: 0.65rem; border-radius: 999px; }
-
-    /* Chat */
-    .chat-box {
-      height: 320px;
-      overflow-y: auto;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    .msg {
-      max-width: 78%;
-      padding: 0.55rem 0.85rem;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      position: relative;
-      word-break: break-word;
-    }
-    .msg.me { align-self: flex-end; background: var(--primary); color: var(--primary-fg); }
-    .msg.them { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
-    .msg-meta { font-size: 0.7rem; opacity: 0.75; margin-top: 0.25rem; display: flex; gap: 0.5rem; justify-content: flex-end; }
-    .msg-actions { display: flex; gap: 0.35rem; margin-top: 0.25rem; }
-    .msg-actions button { font-size: 0.7rem; background: transparent; border: none; color: inherit; opacity: 0.8; cursor: pointer; text-decoration: underline; }
-
-    /* Mobile Bottom Nav */
-    .mobile-nav {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 0.4rem;
-      justify-content: space-around;
-      z-index: 50;
-    }
-    .mobile-nav button {
-      background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.4rem 0.5rem;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .mobile-nav button.active { color: var(--primary); background: var(--card-elevated); }
-
-    @media (max-width: 768px) {
-      aside { display: none; }
-      .mobile-nav { display: flex; }
-      main { padding: 1rem 0.85rem 5rem; }
-    }
-  </style>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M9 17l7-7 7 7M16 10v13' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 </head>
 <body>
-  <div class="layout">
-    <aside>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
       <div class="brand">
-        <div class="logo" id="sideAvatar">📱</div>
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </div>
         <div>
           <h1>LocalShare</h1>
-          <p>Offline LAN &amp; P2P</p>
+          <span>Offline LAN &amp; P2P</span>
         </div>
       </div>
-      <button class="nav-btn active" data-sec="home" onclick="nav('home')"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</span></button>
-      <button class="nav-btn" data-sec="nearby" onclick="nav('nearby')"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>Nearby Devices</span></button>
-      <button class="nav-btn" data-sec="send" onclick="nav('send')"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send Files</span></button>
-      <button class="nav-btn" data-sec="recv" onclick="nav('recv')"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Receive Files</span></button>
-      <button class="nav-btn" data-sec="chat" onclick="nav('chat')"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</span> <span class="badge hidden" id="unreadBadge">0</span></button>
-      <button class="nav-btn" data-sec="history" onclick="nav('history')"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>History</span></button>
-      <button class="nav-btn" data-sec="settings" onclick="nav('settings')"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:8px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</span></button>
+      <button class="nav-item active" data-sec="home" onclick="nav('home')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</span></button>
+      <button class="nav-item" data-sec="nearby" onclick="nav('nearby')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>Nearby Devices</span></button>
+      <button class="nav-item" data-sec="send" onclick="nav('send')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send Files</span></button>
+      <button class="nav-item" data-sec="recv" onclick="nav('recv')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Receive Files</span></button>
+      <button class="nav-item" data-sec="chat" onclick="nav('chat')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</span><span class="badge hidden" id="unreadBadge">0</span></button>
+      <button class="nav-item" data-sec="history" onclick="nav('history')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>History</span></button>
+      <button class="nav-item" data-sec="settings" onclick="nav('settings')"><span class="nav-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</span></button>
     </aside>
 
-    <main>
-      <div class="topbar">
-        <div class="device-pill">
-          <span id="myAvatarTop">📱</span>
-          <span id="myNameTop">My Device</span>
+    <main class="main">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="pill"><span id="myAvatarTop">LS</span><span id="myNameTop">My Device</span></div>
+          <div class="pill"><span class="status-dot" id="connDot"></span><span id="connText">Ready to share</span></div>
         </div>
-        <div class="device-pill">
-          <span class="dot off" id="connDot"></span>
-          <span id="connText">Not Connected</span>
+        <div class="topbar-right">
+          <button class="icon-btn" onclick="cycleTheme()" title="Switch Theme" aria-label="Switch Theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button class="icon-btn" onclick="nav('settings')" title="Settings" aria-label="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
         </div>
-      </div>
+      </header>
 
       <!-- HOME -->
       <section id="sec-home">
-        <div class="hero-grid">
-          <button class="hero-card hero-send" onclick="nav('send')">
-            <h3>📤 Send Files</h3>
-            <p>Send any file, folder, or clipboard text at full speed.</p>
+        <div class="action-grid">
+          <button class="action-card primary" onclick="nav('send')">
+            <div class="action-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+            <h3>Send Files</h3>
+            <p class="muted">Photos, videos, docs &amp; folders</p>
           </button>
-          <button class="hero-card hero-recv" onclick="nav('recv')">
-            <h3>📥 Receive Files</h3>
-            <p>Accept incoming files from Android, iOS, Windows, or macOS.</p>
+          <button class="action-card" onclick="nav('recv')">
+            <div class="action-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <h3>Receive Files</h3>
+            <p class="muted">Accept incoming transfers</p>
+          </button>
+          <button class="action-card" onclick="nav('nearby')">
+            <div class="action-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"/></svg></div>
+            <h3>Connect Device</h3>
+            <p class="muted">Find Android, PC, or browser</p>
+          </button>
+          <button class="action-card" onclick="nav('chat')">
+            <div class="action-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>Open Chat</h3>
+            <p class="muted">Instant messages &amp; links</p>
           </button>
         </div>
+
         <div class="card">
-          <h2>Quick Connect</h2>
-          <p class="muted">Connect directly to your Android LocalShare app (port 53317) or pair browser-to-browser via WebRTC.</p>
-          <div class="row">
-            <button class="btn" onclick="nav('nearby')">Connect Device</button>
-            <button class="btn btn-sec" onclick="nav('chat')">Open Chat</button>
+          <div class="row" style="justify-content:space-between;margin-top:0;">
+            <h2 class="card-title">Trusted &amp; Nearby Devices</h2>
+            <button class="btn btn-sec" onclick="nav('nearby')">Manage</button>
           </div>
+          <div id="homeDevices" class="device-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-top:0;">
+            <h2 class="card-title">Recent Transfers</h2>
+            <button class="btn btn-sec" onclick="nav('history')">View All</button>
+          </div>
+          <div id="homeHistory"></div>
         </div>
       </section>
 
       <!-- NEARBY DEVICES -->
       <section id="sec-nearby" class="hidden">
         <div class="card">
-          <h2>Connect to Android / PC on Same Wi-Fi</h2>
-          <p class="muted">Enter the IP shown in your LocalShare Android app or Desktop Companion (e.g. 192.168.1.15).</p>
-          <label for="lanIp">Device IP Address</label>
-          <input type="text" id="lanIp" placeholder="192.168.1.15" />
-          <div class="row">
-            <button class="btn" onclick="probeLanDevice()">Connect via IP (Port 53317)</button>
+          <div class="row" style="justify-content:space-between;margin-top:0;">
+            <div>
+              <h2 class="card-title">Nearby &amp; Trusted Devices</h2>
+              <p class="muted">Connect to your Android LocalShare app or Desktop Companion on the same Wi-Fi.</p>
+            </div>
+            <button class="btn btn-sec" onclick="refreshDevices()">Refresh</button>
           </div>
-          <div id="lanResult" class="muted" style="margin-top:0.75rem;"></div>
+          <div id="deviceList" class="device-grid"></div>
         </div>
 
         <div class="card">
-          <h2>Browser-to-Browser Pairing (WebRTC)</h2>
-          <p class="muted">Works on Android, iOS Safari, Windows, and macOS without installing anything.</p>
+          <h2 class="card-title">Connect by IP Address</h2>
+          <p class="muted">Enter the IP shown in your LocalShare Android app or Desktop Companion (default port 53317).</p>
+          <label for="lanIp">Device IP Address</label>
+          <input type="text" id="lanIp" placeholder="e.g. 192.168.1.15" />
+          <div class="row">
+            <button class="btn" onclick="probeLanDevice()">Connect</button>
+          </div>
+          <div id="lanResult" class="muted" style="margin-top:0.65rem;"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Advanced Browser Pairing (WebRTC)</h2>
+          <p class="muted">Use this when connecting two browsers directly without a local companion.</p>
           <div class="row">
             <button class="btn" onclick="createPeerOffer()">1. Create Pairing Code</button>
-            <button class="btn btn-sec" onclick="copyVal('peerOfferOut', this)">Copy Code</button>
+            <button class="btn btn-sec" onclick="copyText('peerOfferOut', this)">Copy Code</button>
           </div>
           <textarea id="peerOfferOut" readonly placeholder="Pairing code appears here..."></textarea>
-          <label for="peerCodeIn">Paste Code from Other Device:</label>
+          <label for="peerCodeIn">Paste Code from Other Device</label>
           <textarea id="peerCodeIn" placeholder="Paste Offer or Answer code here..."></textarea>
           <div class="row">
             <button class="btn" onclick="acceptPeerCode()">2. Connect / Accept</button>
@@ -384,36 +136,50 @@
       <!-- SEND FILES -->
       <section id="sec-send" class="hidden">
         <div class="card">
-          <h2>Send Files &amp; Folders</h2>
-          <div class="dropzone" id="dropzone" onclick="fileInput.click()">
+          <h2 class="card-title">Send Files, Folders &amp; Text</h2>
+          <p class="muted" id="sendTargetLabel">Recipient: Not connected (select a device in Nearby Devices)</p>
+          <div class="dropzone" id="dropzone" onclick="fileInput.click()" style="margin-top:0.85rem;">
             <strong>Tap or Drop Files Here</strong>
-            <span id="sendSummary">Any file type • Original name &amp; quality preserved</span>
+            <span class="muted">Any file extension • Original name &amp; quality preserved</span>
           </div>
           <input type="file" id="fileInput" class="hidden" multiple />
           <input type="file" id="folderInput" class="hidden" webkitdirectory directory multiple />
           <div class="row">
             <button class="btn btn-sec" onclick="fileInput.click()">Select Files</button>
             <button class="btn btn-sec" onclick="folderInput.click()">Select Folder</button>
+            <button class="btn btn-sec" onclick="shareClipboard()">Share Clipboard</button>
             <button class="btn" id="btnStartSend" onclick="startTransfer()" disabled>Send Now</button>
-            <button class="btn btn-sec" id="btnPause" onclick="togglePause()" disabled>Pause</button>
-            <button class="btn btn-danger" id="btnCancel" onclick="cancelTransfer()" disabled>Cancel</button>
           </div>
           <div id="sendQueue"></div>
-          <progress id="sendProg" value="0" max="100" class="hidden"></progress>
-          <div id="sendStats" class="muted" style="margin-top:0.5rem;"></div>
+
+          <div class="progress-wrap hidden" id="sendProgressWrap">
+            <svg class="ring" viewBox="0 0 60 60">
+              <circle class="track" cx="30" cy="30" r="24" />
+              <circle class="fill" id="sendRing" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+            </svg>
+            <div style="flex:1;">
+              <strong id="sendFileName">Preparing...</strong>
+              <div class="muted" id="sendStats">0% • 0 MB/s</div>
+              <div class="row">
+                <button class="btn btn-sec" id="btnPause" onclick="togglePause()">Pause</button>
+                <button class="btn btn-danger" id="btnCancel" onclick="cancelTransfer()">Cancel</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- RECEIVE FILES -->
       <section id="sec-recv" class="hidden">
         <div class="card">
-          <h2>Incoming &amp; Received Files</h2>
-          <div class="row">
-            <button class="btn btn-sec" onclick="fetchLanShared()">Refresh from Connected IP</button>
-            <button class="btn" onclick="downloadAllReceived()">Download All</button>
+          <div class="row" style="justify-content:space-between;margin-top:0;">
+            <h2 class="card-title">Incoming &amp; Received Files</h2>
+            <div class="row" style="margin-top:0;">
+              <button class="btn btn-sec" onclick="fetchLanShared()">Refresh LAN</button>
+              <button class="btn" onclick="downloadAllReceived()">Download All</button>
+            </div>
           </div>
-          <div id="incomingList"></div>
-          <progress id="recvProg" value="0" max="100" class="hidden"></progress>
+          <div id="incomingRequests"></div>
           <div id="receivedList"></div>
         </div>
       </section>
@@ -421,14 +187,18 @@
       <!-- CHAT -->
       <section id="sec-chat" class="hidden">
         <div class="card">
-          <h2>Real-Time Chat</h2>
+          <div class="row" style="justify-content:space-between;margin-top:0;margin-bottom:0.75rem;">
+            <h2 class="card-title" style="margin:0;">Chat</h2>
+            <input type="search" id="chatSearch" placeholder="Search messages..." oninput="renderChat()" style="max-width:200px;margin:0;" />
+          </div>
           <div class="chat-box" id="chatBox"></div>
           <div id="typingInd" class="muted" style="min-height:1.2rem;margin-top:0.35rem;"></div>
+          <div id="replyPreview" class="muted hidden" style="margin-top:0.25rem;"></div>
           <div class="row" style="margin-top:0.5rem;">
-            <input type="text" id="chatInput" placeholder="Type a message or paste link..." style="flex:1;margin-top:0;" oninput="sendTyping()" onkeydown="if(event.key==='Enter')sendChat()" />
+            <input type="text" id="chatInput" placeholder="Type a message..." style="flex:1;margin:0;" oninput="sendTyping()" onkeydown="if(event.key==='Enter')sendChat()" />
             <button class="btn btn-sec" onclick="addEmoji('👍')">👍</button>
-            <button class="btn btn-sec" onclick="addEmoji('📁')">📁</button>
-            <button class="btn btn-sec" onclick="chatFile.click()">📎</button>
+            <button class="btn btn-sec" onclick="addEmoji('🎉')">🎉</button>
+            <button class="btn btn-sec" onclick="chatFile.click()" title="Attach File">Attach</button>
             <button class="btn" onclick="sendChat()">Send</button>
           </div>
           <input type="file" id="chatFile" class="hidden" onchange="sendChatFile(this.files[0])" />
@@ -439,344 +209,64 @@
       <section id="sec-history" class="hidden">
         <div class="card">
           <div class="row" style="justify-content:space-between;margin-top:0;">
-            <h2>Transfer History</h2>
-            <button class="btn btn-sec" onclick="clearHistory()">Clear</button>
+            <h2 class="card-title">Transfer History</h2>
+            <button class="btn btn-sec" onclick="clearHistory()">Clear History</button>
           </div>
-          <div id="historyList"></div>
+          <div class="row">
+            <input type="search" id="histSearch" placeholder="Search files..." oninput="renderHistory()" style="flex:1;margin:0;" />
+            <select id="histFilter" onchange="renderHistory()" style="max-width:150px;margin:0;">
+              <option value="all">All</option>
+              <option value="Sent">Sent</option>
+              <option value="Received">Received</option>
+            </select>
+          </div>
+          <div id="historyList" style="margin-top:0.75rem;"></div>
         </div>
       </section>
 
       <!-- SETTINGS -->
       <section id="sec-settings" class="hidden">
         <div class="card">
-          <h2>Device Settings</h2>
+          <h2 class="card-title">Profile &amp; Preferences</h2>
           <label for="setName">Device Name</label>
           <input type="text" id="setName" />
-          <label for="setAvatar">Avatar</label>
-          <select id="setAvatar">
-            <option value="📱">📱 Phone</option>
-            <option value="💻">💻 Laptop</option>
-            <option value="🖥️">🖥️ Desktop</option>
-            <option value="🍏">🍏 Mac / iPhone</option>
+          <label>Choose Avatar</label>
+          <div class="avatar-grid" id="avatarGrid"></div>
+          <label for="setTheme">Theme</label>
+          <select id="setTheme" onchange="setTheme(this.value)">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
           </select>
           <div class="row">
-            <button class="btn" onclick="saveSettings()">Save Settings</button>
-            <button class="btn btn-sec" onclick="toggleTheme()">Toggle Light / Dark</button>
+            <label style="display:flex;align-items:center;gap:0.5rem;margin:0;cursor:pointer;">
+              <input type="checkbox" id="setAutoAccept" /> Auto-accept files from trusted devices
+            </label>
           </div>
+          <div class="row">
+            <button class="btn" onclick="saveSettings()">Save Settings</button>
+            <button class="btn btn-sec" onclick="clearChatHistory()">Clear Chat</button>
+            <button class="btn btn-sec" onclick="clearHistory()">Clear History</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">About LocalShare</h2>
+          <p class="muted">Offline-first LAN &amp; WebRTC file sharing. Files never upload to cloud servers.</p>
         </div>
       </section>
     </main>
   </div>
 
+  <!-- Mobile Bottom Nav -->
   <nav class="mobile-nav">
     <button class="active" data-sec="home" onclick="nav('home')">Home</button>
-    <button data-sec="nearby" onclick="nav('nearby')">Nearby</button>
+    <button data-sec="nearby" onclick="nav('nearby')">Devices</button>
     <button data-sec="send" onclick="nav('send')">Send</button>
-    <button data-sec="recv" onclick="nav('recv')">Receive</button>
     <button data-sec="chat" onclick="nav('chat')">Chat</button>
     <button data-sec="settings" onclick="nav('settings')">Settings</button>
   </nav>
 
-  <script>
-    const CHUNK = 16384;
-    let currentSec = "home", lanBaseUrl = null;
-    let pc = null, dc = null;
-    let queueFiles = [], paused = false, cancelled = false;
-    let receivedFiles = [], unreadCount = 0;
-
-    const settings = JSON.parse(localStorage.getItem("ls_settings") || '{"name":"My Browser","avatar":"📱","dark":false}');
-    let historyData = JSON.parse(localStorage.getItem("ls_history") || "[]");
-    let chatData = JSON.parse(localStorage.getItem("ls_chat") || "[]");
-
-    function applySettings() {
-      document.getElementById("myNameTop").textContent = settings.name;
-      document.getElementById("myAvatarTop").textContent = settings.avatar;
-      document.getElementById("sideAvatar").textContent = settings.avatar;
-      document.getElementById("setName").value = settings.name;
-      document.getElementById("setAvatar").value = settings.avatar;
-      document.body.classList.toggle("dark", !!settings.dark);
-    }
-    function saveSettings() {
-      settings.name = document.getElementById("setName").value.trim() || "My Browser";
-      settings.avatar = document.getElementById("setAvatar").value;
-      localStorage.setItem("ls_settings", JSON.stringify(settings));
-      applySettings();
-    }
-    function toggleTheme() {
-      settings.dark = !settings.dark;
-      localStorage.setItem("ls_settings", JSON.stringify(settings));
-      applySettings();
-    }
-
-    function nav(sec) {
-      currentSec = sec;
-      document.querySelectorAll("main > section").forEach((s) => s.classList.toggle("hidden", s.id !== "sec-" + sec));
-      document.querySelectorAll("[data-sec]").forEach((b) => b.classList.toggle("active", b.dataset.sec === sec));
-      if (sec === "chat") { unreadCount = 0; updateUnread(); }
-      if (sec === "history") renderHistory();
-    }
-
-    function setConnected(ok, label) {
-      document.getElementById("connDot").classList.toggle("off", !ok);
-      document.getElementById("connText").textContent = label;
-    }
-
-    // LAN IP Connection (Android / Desktop Companion on port 53317)
-    async function probeLanDevice() {
-      const ip = document.getElementById("lanIp").value.trim();
-      if (!ip) return;
-      const base = ip.startsWith("http") ? ip.replace(/\/$/, "") : `http://${ip}:53317`;
-      const out = document.getElementById("lanResult");
-      out.textContent = "Connecting...";
-      try {
-        const res = await fetch(`${base}/api/info`);
-        const info = await res.json();
-        lanBaseUrl = base;
-        setConnected(true, `LAN: ${info.deviceName || ip}`);
-        out.textContent = `Connected to ${info.deviceName || "Device"} (${info.platform || "LAN"})`;
-        fetchLanShared();
-      } catch (e) {
-        out.textContent = "Could not reach device. Ensure same Wi-Fi and LocalShare is open.";
-      }
-    }
-
-    async function fetchLanShared() {
-      if (!lanBaseUrl) return;
-      try {
-        const res = await fetch(`${lanBaseUrl}/api/shared`);
-        const list = await res.json();
-        const box = document.getElementById("receivedList");
-        box.innerHTML = "";
-        (list.files || list || []).forEach((f) => {
-          const name = f.name || f.filename || f;
-          const div = document.createElement("div");
-          div.className = "list-item";
-          div.innerHTML = `<span>${name}</span><a class="btn" href="${lanBaseUrl}/api/download?file=${encodeURIComponent(name)}" download="${name}">Download</a>`;
-          box.appendChild(div);
-        });
-      } catch {}
-    }
-
-    // WebRTC P2P
-    function waitIce(p) {
-      return new Promise((r) => {
-        if (p.iceGatheringState === "complete") return r();
-        p.addEventListener("icegatheringstatechange", () => { if (p.iceGatheringState === "complete") r(); });
-        setTimeout(r, 2000);
-      });
-    }
-    function setupChannel(ch) {
-      dc = ch;
-      dc.binaryType = "arraybuffer";
-      dc.onopen = () => setConnected(true, "P2P Connected");
-      dc.onclose = () => setConnected(false, "Disconnected");
-      let meta = null, chunks = [], recvd = 0;
-      dc.onmessage = (ev) => {
-        if (typeof ev.data === "string") {
-          const msg = JSON.parse(ev.data);
-          if (msg.type === "chat") {
-            addChatMsg("them", msg.text, msg.time, msg.id);
-            dc.send(JSON.stringify({ type: "read", id: msg.id }));
-          } else if (msg.type === "typing") {
-            document.getElementById("typingInd").textContent = "Peer is typing...";
-            setTimeout(() => document.getElementById("typingInd").textContent = "", 1500);
-          } else if (msg.type === "read") {
-            const el = document.getElementById("st-" + msg.id);
-            if (el) el.textContent = "Read ✓✓";
-          } else if (msg.type === "meta") {
-            meta = msg; chunks = []; recvd = 0;
-            document.getElementById("recvProg").classList.remove("hidden");
-          } else if (msg.type === "done" && meta) {
-            const url = URL.createObjectURL(new Blob(chunks));
-            receivedFiles.push({ name: meta.name, url });
-            const div = document.createElement("div");
-            div.className = "list-item";
-            div.innerHTML = `<span>${meta.name} (${(meta.size/1024).toFixed(1)} KB)</span><a class="btn" href="${url}" download="${meta.name}">Download</a>`;
-            document.getElementById("receivedList").prepend(div);
-            logHistory(meta.name, meta.size, "Received");
-          }
-        } else {
-          chunks.push(ev.data);
-          recvd += ev.data.byteLength;
-          if (meta) document.getElementById("recvProg").value = Math.round((recvd / meta.size) * 100);
-        }
-      };
-    }
-    async function createPeerOffer() {
-      pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
-      setupChannel(pc.createDataChannel("localshare"));
-      await pc.setLocalDescription(await pc.createOffer());
-      await waitIce(pc);
-      document.getElementById("peerOfferOut").value = btoa(JSON.stringify(pc.localDescription));
-    }
-    async function acceptPeerCode() {
-      const raw = document.getElementById("peerCodeIn").value.trim();
-      if (!raw) return;
-      const desc = JSON.parse(atob(raw));
-      if (desc.type === "offer") {
-        pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
-        pc.ondatachannel = (e) => setupChannel(e.channel);
-        await pc.setRemoteDescription(desc);
-        await pc.setLocalDescription(await pc.createAnswer());
-        await waitIce(pc);
-        document.getElementById("peerOfferOut").value = btoa(JSON.stringify(pc.localDescription));
-      } else if (pc) {
-        await pc.setRemoteDescription(desc);
-      }
-    }
-
-    // File Selection & Transfer
-    const fileInput = document.getElementById("fileInput");
-    const folderInput = document.getElementById("folderInput");
-    const dropzone = document.getElementById("dropzone");
-    function setQueue(files) {
-      queueFiles = Array.from(files);
-      if (!queueFiles.length) return;
-      const mb = (queueFiles.reduce((a, f) => a + f.size, 0) / 1048576).toFixed(2);
-      document.getElementById("sendSummary").textContent = `${queueFiles.length} file(s) • ${mb} MB`;
-      document.getElementById("btnStartSend").disabled = false;
-    }
-    fileInput.onchange = (e) => setQueue(e.target.files);
-    folderInput.onchange = (e) => setQueue(e.target.files);
-    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add("drag"); };
-    dropzone.ondragleave = () => dropzone.classList.remove("drag");
-    dropzone.ondrop = (e) => { e.preventDefault(); dropzone.classList.remove("drag"); setQueue(e.dataTransfer.files); };
-
-    function togglePause() {
-      paused = !paused;
-      document.getElementById("btnPause").textContent = paused ? "Resume" : "Pause";
-    }
-    function cancelTransfer() { cancelled = true; paused = false; }
-
-    async function startTransfer() {
-      if (!queueFiles.length) return;
-      paused = false; cancelled = false;
-      document.getElementById("btnPause").disabled = false;
-      document.getElementById("btnCancel").disabled = false;
-      const prog = document.getElementById("sendProg");
-      const stats = document.getElementById("sendStats");
-      prog.classList.remove("hidden");
-
-      if (dc && dc.readyState === "open") {
-        for (const f of queueFiles) {
-          if (cancelled) break;
-          dc.send(JSON.stringify({ type: "meta", name: f.webkitRelativePath || f.name, size: f.size }));
-          let off = 0, t0 = Date.now();
-          while (off < f.size && !cancelled) {
-            while (paused) await new Promise((r) => setTimeout(r, 100));
-            const buf = await f.slice(off, off + CHUNK).arrayBuffer();
-            while (dc.bufferedAmount > 524288) await new Promise((r) => setTimeout(r, 20));
-            dc.send(buf);
-            off += buf.byteLength;
-            const pct = Math.round((off / f.size) * 100);
-            const mbps = ((off / 1048576) / Math.max(0.1, (Date.now() - t0) / 1000)).toFixed(2);
-            prog.value = pct;
-            stats.textContent = `${f.name} • ${pct}% • ${mbps} MB/s`;
-          }
-          if (!cancelled) {
-            dc.send(JSON.stringify({ type: "done" }));
-            logHistory(f.name, f.size, "Sent");
-          }
-        }
-        stats.textContent = cancelled ? "Cancelled." : "Transfer complete!";
-      } else if (lanBaseUrl) {
-        for (const f of queueFiles) {
-          const fd = new FormData();
-          fd.append("file", f, f.name);
-          await fetch(`${lanBaseUrl}/api/upload`, { method: "POST", body: fd });
-          logHistory(f.name, f.size, "Sent (LAN)");
-        }
-        prog.value = 100;
-        stats.textContent = "Uploaded to LAN device!";
-      } else {
-        stats.textContent = "Connect to a device in Nearby Devices first.";
-      }
-      document.getElementById("btnPause").disabled = true;
-      document.getElementById("btnCancel").disabled = true;
-    }
-
-    function downloadAllReceived() {
-      receivedFiles.forEach((f) => {
-        const a = document.createElement("a");
-        a.href = f.url; a.download = f.name; a.click();
-      });
-    }
-
-    // Chat
-    function renderChat() {
-      const box = document.getElementById("chatBox");
-      box.innerHTML = "";
-      chatData.forEach((m) => {
-        const d = document.createElement("div");
-        d.className = "msg " + m.who;
-        d.innerHTML = `<div>${m.text}</div><div class="msg-meta"><span>${m.time}</span><span id="st-${m.id}">${m.who==="me"?"Sent ✓":""}</span></div><div class="msg-actions"><button onclick="navigator.clipboard.writeText('${m.text.replace(/'/g,"\\'")}')">Copy</button><button onclick="delChat('${m.id}')">Delete</button></div>`;
-        box.appendChild(d);
-      });
-      box.scrollTop = box.scrollHeight;
-    }
-    function addChatMsg(who, text, time, id) {
-      chatData.push({ who, text, time, id });
-      localStorage.setItem("ls_chat", JSON.stringify(chatData.slice(-100)));
-      renderChat();
-      if (who === "them" && currentSec !== "chat") { unreadCount++; updateUnread(); }
-    }
-    function updateUnread() {
-      const b = document.getElementById("unreadBadge");
-      b.textContent = unreadCount;
-      b.classList.toggle("hidden", unreadCount === 0);
-    }
-    function delChat(id) {
-      chatData = chatData.filter((m) => m.id !== id);
-      localStorage.setItem("ls_chat", JSON.stringify(chatData));
-      renderChat();
-    }
-    function addEmoji(e) { document.getElementById("chatInput").value += e; }
-    function sendTyping() { if (dc && dc.readyState === "open") dc.send(JSON.stringify({ type: "typing" })); }
-    function sendChat() {
-      const inp = document.getElementById("chatInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      const id = Date.now().toString(36);
-      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      addChatMsg("me", text, time, id);
-      if (dc && dc.readyState === "open") dc.send(JSON.stringify({ type: "chat", text, time, id }));
-      inp.value = "";
-    }
-    function sendChatFile(f) {
-      if (!f) return;
-      queueFiles = [f];
-      startTransfer();
-      addChatMsg("me", `📎 Sent file: ${f.name}`, new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), Date.now().toString(36));
-    }
-
-    // History
-    function logHistory(name, size, dir) {
-      historyData.unshift({ name, size, dir, time: new Date().toLocaleString() });
-      localStorage.setItem("ls_history", JSON.stringify(historyData.slice(0, 100)));
-    }
-    function renderHistory() {
-      const el = document.getElementById("historyList");
-      el.innerHTML = historyData.length ? "" : "<p class='muted'>No transfers yet.</p>";
-      historyData.forEach((h) => {
-        const d = document.createElement("div");
-        d.className = "list-item";
-        d.innerHTML = `<span><strong>${h.name}</strong> (${(h.size/1024).toFixed(1)} KB)</span><span class="muted">${h.dir} • ${h.time}</span>`;
-        el.appendChild(d);
-      });
-    }
-    function clearHistory() { historyData = []; localStorage.removeItem("ls_history"); renderHistory(); }
-
-    function copyVal(id, btn) {
-      const v = document.getElementById(id).value;
-      if (!v) return;
-      navigator.clipboard.writeText(v).then(() => {
-        const old = btn.textContent; btn.textContent = "Copied!";
-        setTimeout(() => btn.textContent = old, 1200);
-      });
-    }
-
-    applySettings();
-    renderChat();
-  </script>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
 </body>
 </html>
