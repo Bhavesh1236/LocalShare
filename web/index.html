@@ -9,122 +9,279 @@
   <title>MyShare — Offline Cross-Platform LAN File Sharing</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131a2b;
-      --border: #232f4b;
-      --text: #e6edf7;
-      --muted: #9aa8c7;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162038;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(96, 165, 250, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --green: #10b981;
+      --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(59, 130, 246, 0.14), transparent 60%), var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 2rem 1rem 4rem;
+      padding: 2.5rem 1.25rem 4rem;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 3rem; }
-    .badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--green);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 0.25rem 0.75rem;
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    /* Header / Hero */
+    header { text-align: center; padding: 1rem 0 3rem; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.35rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 1rem;
+      letter-spacing: 0.01em;
+      margin-bottom: 1.25rem;
     }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.75rem; }
-    .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0 auto; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    h1 {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.9rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      max-width: 640px;
+      margin: 0 auto 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: var(--border-hover);
+    }
+
+    /* Platform Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 1.25rem;
-      margin-top: 2.5rem;
+      margin-top: 1rem;
     }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .card h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.12);
+      color: #60a5fa;
+      display: grid;
+      place-items: center;
+    }
     .tag {
-      display: inline-block;
       font-size: 0.75rem;
+      font-weight: 600;
       color: var(--muted);
-      background: rgba(255,255,255,0.06);
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .card h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.45rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+
+    /* Sections */
+    .panel {
+      margin-top: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .panel h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 700;
       margin-bottom: 0.75rem;
     }
-    .btn {
-      display: inline-block;
-      text-align: center;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background 0.15s ease;
+    .step strong { display: block; margin-bottom: 0.35rem; font-size: 1rem; }
+    .step span { color: var(--muted); font-size: 0.9rem; }
+
+    /* Code / Copyable Command */
+    .cmd-list { display: grid; gap: 0.75rem; margin-top: 1rem; }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      flex-wrap: wrap;
     }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: transparent;
+    .cmd-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; min-width: 90px; }
+    .cmd-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      word-break: break-all;
+      flex: 1;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .btn-secondary:hover { background: rgba(255,255,255,0.05); }
-    .how-it-works {
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+
+    footer {
+      text-align: center;
       margin-top: 3rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.75rem;
+      color: var(--muted);
+      font-size: 0.85rem;
     }
-    .how-it-works h2 { margin-bottom: 1rem; font-size: 1.35rem; }
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-    .step strong { display: block; margin-bottom: 0.25rem; color: #fff; }
-    .step span { color: var(--muted); font-size: 0.92rem; }
-    footer { text-align: center; margin-top: 3rem; color: var(--muted); font-size: 0.85rem; }
-    code { background: rgba(255,255,255,0.08); padding: 0.15rem 0.4rem; border-radius: 4px; }
+
+    @media (max-width: 600px) {
+      .panel { padding: 1.35rem; }
+      body { padding-top: 1.5rem; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="badge">100% Offline • Local Wi-Fi / Hotspot • Zero Cloud</div>
+      <div class="pill"><span class="dot"></span> 100% Offline • Local Wi-Fi / Hotspot • Zero Cloud</div>
       <h1>MyShare</h1>
       <p class="subtitle">
         Share photos, videos, APKs, and documents at full LAN speed across
         <strong>Android, iOS, Windows, and macOS</strong> — no internet or cloud uploads required.
       </p>
+      <div class="hero-actions">
+        <a class="btn" href="#how-it-works">How It Works</a>
+        <a class="btn btn-secondary" href="#quick-commands">Quick Commands</a>
+      </div>
     </header>
 
     <section class="grid">
       <article class="card">
         <div>
-          <span class="tag">Native App</span>
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <span class="tag">Native App</span>
+          </div>
           <h2>Android</h2>
-          <p>Full Send, Receive, Nearby Discovery, QR Pairing, and Browser Portal server.</p>
+          <p>Full Send, Receive, Nearby Discovery, QR Pairing, and built-in Browser Portal server.</p>
         </div>
-        <a class="btn" href="#android-setup">Setup Android</a>
+        <a class="btn" href="#quick-commands">Setup Android</a>
       </article>
 
       <article class="card">
         <div>
-          <span class="tag">Zero Install</span>
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </div>
+            <span class="tag">Zero Install</span>
+          </div>
           <h2>iOS (iPhone / iPad)</h2>
           <p>Scan the QR code or open <code>http://&lt;device-ip&gt;:53317</code> in Safari. Tap Share → Add to Home Screen.</p>
         </div>
@@ -133,53 +290,91 @@
 
       <article class="card">
         <div>
-          <span class="tag">Node.js 18+ or Browser</span>
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <span class="tag">Node.js 18+ or Browser</span>
+          </div>
           <h2>Windows</h2>
-          <p>Run <code>desktop-companion\start-windows.bat</code> for auto-discovery + desktop UI on <code>127.0.0.1:53319</code>.</p>
+          <p>Run <code>desktop-companion\start-windows.bat</code> for auto-discovery + UI on <code>127.0.0.1:53319</code>.</p>
         </div>
-        <a class="btn btn-secondary" href="#how-it-works">How to Connect</a>
+        <a class="btn btn-secondary" href="#quick-commands">Run on Windows</a>
       </article>
 
       <article class="card">
         <div>
-          <span class="tag">Node.js 18+ or Safari</span>
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+            </div>
+            <span class="tag">Node.js 18+ or Safari</span>
+          </div>
           <h2>macOS</h2>
-          <p>Run <code>./desktop-companion/start-mac.sh</code> for auto-discovery + desktop UI on <code>127.0.0.1:53319</code>.</p>
+          <p>Run <code>./desktop-companion/start-mac.sh</code> for auto-discovery + UI on <code>127.0.0.1:53319</code>.</p>
         </div>
-        <a class="btn btn-secondary" href="#how-it-works">How to Connect</a>
+        <a class="btn btn-secondary" href="#quick-commands">Run on macOS</a>
       </article>
     </section>
 
-    <section id="how-it-works" class="how-it-works">
+    <section id="how-it-works" class="panel">
       <h2>How Offline Sharing Works</h2>
       <div class="steps">
         <div class="step">
-          <strong>1. Same Wi-Fi or Hotspot</strong>
+          <div class="step-num">1</div>
+          <strong>Same Wi-Fi or Hotspot</strong>
           <span>Connect your devices to the same Wi-Fi router or mobile hotspot. No internet needed.</span>
         </div>
         <div class="step">
-          <strong>2. Open MyShare</strong>
+          <div class="step-num">2</div>
+          <strong>Open MyShare</strong>
           <span>Start MyShare on Android, Windows, or macOS. Discovery runs automatically on UDP <code>53318</code>.</span>
         </div>
         <div class="step">
-          <strong>3. Send or Scan QR</strong>
+          <div class="step-num">3</div>
+          <strong>Send or Scan QR</strong>
           <span>Send directly between apps, or open <code>http://&lt;device-ip&gt;:53317</code> from iOS Safari or any browser.</span>
         </div>
       </div>
     </section>
 
-    <section id="android-setup" class="how-it-works">
+    <section id="quick-commands" class="panel">
       <h2>Quick Build &amp; Run</h2>
-      <p style="color: var(--muted); font-size: 0.95rem;">
-        Build Android in <code>android-native/</code> with <code>gradlew.bat :app:assembleDebug</code>, or run the desktop companion from <code>desktop-companion/</code>.
-        All received files are SHA-256 verified and saved locally.
+      <p style="color: var(--muted); font-size: 0.92rem;">
+        All received files are SHA-256 verified and saved locally to <code>~/Downloads/MyShare</code>.
       </p>
+      <div class="cmd-list">
+        <div class="cmd-row">
+          <span class="cmd-label">Android</span>
+          <span class="cmd-code">cd android-native &amp;&amp; .\gradlew.bat :app:assembleDebug</span>
+          <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+        </div>
+        <div class="cmd-row">
+          <span class="cmd-label">Windows</span>
+          <span class="cmd-code">desktop-companion\start-windows.bat</span>
+          <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+        </div>
+        <div class="cmd-row">
+          <span class="cmd-label">macOS</span>
+          <span class="cmd-code">./desktop-companion/start-mac.sh</span>
+          <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+        </div>
+      </div>
     </section>
 
     <footer>
-      MyShare (`com.GonixStudio.MyShare`) — Private, local-only file sharing.
+      MyShare (<code>com.GonixStudio.MyShare</code>) — Private, local-only file sharing.
     </footer>
   </div>
+
+  <script>
+    function copyCmd(btn) {
+      const code = btn.previousElementSibling.textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+      });
+    }
+  </script>
 </body>
 </html>
-
