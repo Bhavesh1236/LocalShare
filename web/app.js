@@ -520,6 +520,19 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 
+if (!localStorage.getItem("ls_settings")) {
+  document.getElementById("onboardName").value = settings.name;
+  document.getElementById("onboardingModal").classList.remove("hidden");
+}
+function completeOnboarding() {
+  const n = document.getElementById("onboardName").value.trim();
+  if (n) settings.name = n;
+  settings.deviceId = settings.deviceId || Math.random().toString(36).slice(2, 10);
+  localStorage.setItem("ls_settings", JSON.stringify(settings));
+  document.getElementById("onboardingModal").classList.add("hidden");
+  applySettings();
+}
+
 applySettings();
 renderDevices();
 renderHomeHistory();

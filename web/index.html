@@ -244,9 +244,9 @@
             <button class="btn btn-sec" onclick="clearHistory()">Clear History</button>
           </div>
         </div>
-        <div class="card">
-          <h2 class="card-title">Advanced Connection</h2>
-          <p class="muted">Manual IP or browser-to-browser pairing when automatic discovery is unavailable.</p>
+        <details class="card">
+          <summary class="card-title" style="cursor:pointer;">Developer Diagnostics</summary>
+          <p class="muted" style="margin-top:0.5rem;">Manual IP or browser-to-browser pairing when automatic discovery is unavailable.</p>
           <label for="lanIp">Device IP Address (Port 53317)</label>
           <input type="text" id="lanIp" placeholder="e.g. 192.168.1.15" />
           <div class="row">
@@ -264,7 +264,7 @@
           <div class="row">
             <button class="btn btn-sec" onclick="acceptPeerCode()">Connect / Accept</button>
           </div>
-        </div>
+        </details>
 
         <div class="card">
           <h2 class="card-title">About LocalShare</h2>
@@ -278,10 +278,23 @@
   <nav class="mobile-nav">
     <button class="active" data-sec="home" onclick="nav('home')">Home</button>
     <button data-sec="nearby" onclick="nav('nearby')">Devices</button>
-    <button data-sec="send" onclick="nav('send')">Send</button>
     <button data-sec="chat" onclick="nav('chat')">Chat</button>
-    <button data-sec="settings" onclick="nav('settings')">Settings</button>
+    <button data-sec="history" onclick="nav('history')">History</button>
+    <button data-sec="settings" onclick="nav('settings')">Profile</button>
   </nav>
+
+  <!-- First-Time Profile Modal -->
+  <div id="onboardingModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);display:grid;place-items:center;z-index:200;padding:1rem;">
+    <div class="card" style="max-width:400px;width:100%;margin:0;">
+      <h2 class="card-title">Welcome to LocalShare</h2>
+      <p class="muted">Choose a name and avatar so nearby devices can recognize you.</p>
+      <label for="onboardName">Your Name</label>
+      <input type="text" id="onboardName" placeholder="e.g. Alex's Phone" />
+      <div class="row" style="margin-top:1rem;">
+        <button class="btn" style="width:100%;" onclick="completeOnboarding()">Continue</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast hidden"></div>
   <script src="/app.js"></script>
