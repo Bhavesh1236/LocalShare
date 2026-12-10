@@ -290,7 +290,7 @@ function showIncomingPrompt(meta, onAccept, onReject) {
 }
 
 async function createPeerOffer() {
-  pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+  pc = new RTCPeerConnection({ iceServers: [] });
   setupChannel(pc.createDataChannel("localshare"));
   await pc.setLocalDescription(await pc.createOffer());
   await waitIce(pc);
@@ -302,7 +302,7 @@ async function acceptPeerCode() {
   if (!raw) return;
   const desc = JSON.parse(atob(raw));
   if (desc.type === "offer") {
-    pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+    pc = new RTCPeerConnection({ iceServers: [] });
     pc.ondatachannel = (e) => setupChannel(e.channel);
     await pc.setRemoteDescription(desc);
     await pc.setLocalDescription(await pc.createAnswer());
