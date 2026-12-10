@@ -5,7 +5,7 @@ let currentSec = "home";
 let lanBaseUrl = null;
 let connectedLabel = "Not connected";
 let pc = null, dc = null;
-let queueFiles = [], paused = false, cancelled = false;
+let queueFiles = [], paused = false, cancelled = false, isTransferring = false, receivingEnabled = true;
 let receivedFiles = [], unreadCount = 0, replyTo = null;
 
 const settings = JSON.parse(localStorage.getItem("ls_settings") || JSON.stringify({
@@ -39,7 +39,7 @@ function toast(msg) {
 function applyTheme() {
   const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const isDark = settings.theme === "dark" || (settings.theme === "system" && sysDark);
-  document.body.classList.toggle("dark", isDark);
+  document.documentElement.classList.toggle("dark", isDark);
   document.getElementById("setTheme").value = settings.theme;
 }
 function setTheme(val) {
@@ -69,6 +69,8 @@ function renderAvatars() {
 function applySettings() {
   document.getElementById("myNameTop").textContent = settings.name;
   document.getElementById("myAvatarTop").textContent = settings.avatar;
+  const recvLbl = document.getElementById("recvDeviceLabel");
+  if (recvLbl) recvLbl.textContent = `Receiving as ${settings.name} (${settings.avatar})`;
   document.getElementById("setName").value = settings.name;
   document.getElementById("setAutoAccept").checked = !!settings.autoAccept;
   renderAvatars();
@@ -98,7 +100,28 @@ function setConnection(online, label) {
   document.getElementById("connText").textContent = label;
   document.getElementById("sendTargetLabel").textContent = online
     ? `Recipient: ${label}`
-    : "Recipient: Not connected (select a device in Nearby Devices)";
+    : "Recipient: Connect both devices to the same Wi-Fi and open LocalShare.";
+  const discAll = document.getElementById("btnDisconnectAll");
+  if (discAll) discAll.classList.toggle("hidden", !online);
+}
+
+function disconnectAll() {
+  if (isTransferring && !confirm("A transfer is in progress. Disconnect anyway?")) return;
+  cancelled = true;
+  if (dc) { try { dc.close(); } catch {} dc = null; }
+  if (pc) { try { pc.close(); } catch {} pc = null; }
+  lanBaseUrl = null;
+  setConnection(false, "Ready to share");
+  renderDevices();
+  toast("Disconnected");
+}
+
+function toggleReceiving() {
+  receivingEnabled = !receivingEnabled;
+  document.getElementById("btnToggleRecv").textContent = receivingEnabled ? "Stop Receiving" : "Start Receiving";
+  document.getElementById("recvModeStatus").textContent = receivingEnabled
+    ? "Waiting for nearby sender..."
+    : "Receiving paused";
 }
 
 // Devices
