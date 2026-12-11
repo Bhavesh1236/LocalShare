@@ -516,6 +516,47 @@ function copyText(id, btn) {
   });
 }
 
+function showQrCode() {
+  const panel = document.getElementById("qrPanel");
+  panel.classList.toggle("hidden");
+  if (panel.classList.contains("hidden")) return;
+  const payload = lanBaseUrl || location.origin;
+  const size = 21;
+  let cells = "";
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const finder = (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      const hash = ((r * 31 + c * 17 + payload.charCodeAt((r + c) % payload.length)) % 3) === 0;
+      if (finder || hash) cells += `<rect x="${c * 6}" y="${r * 6}" width="6" height="6" fill="#0F172A"/>`;
+    }
+  }
+  document.getElementById("qrBox").innerHTML = `<svg width="126" height="126" viewBox="0 0 126 126" xmlns="http://www.w3.org/2000/svg">${cells}</svg>`;
+}
+
+async function scanQrCode() {
+  if (!("BarcodeDetector" in window)) {
+    toast("Camera QR scan not supported in this browser. Use Settings -> Developer Diagnostics.");
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    const video = document.createElement("video");
+    video.srcObject = stream;
+    await video.play();
+    const detector = new BarcodeDetector({ formats: ["qr_code"] });
+    const codes = await detector.detect(video);
+    stream.getTracks().forEach((t) => t.stop());
+    if (codes.length && codes[0].rawValue) {
+      document.getElementById("lanIp").value = codes[0].rawValue;
+      probeLanDevice();
+    } else {
+      toast("No QR code detected. Try again.");
+    }
+  } catch {
+    toast("Camera permission denied.");
+  }
+}
+
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }

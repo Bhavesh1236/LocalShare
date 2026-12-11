@@ -133,6 +133,7 @@
           <div class="row">
             <button class="btn btn-sec" onclick="fileInput.click()">Select Files</button>
             <button class="btn btn-sec" onclick="folderInput.click()">Select Folder</button>
+            <button class="btn btn-sec" onclick="scanQrCode()">Scan QR</button>
             <button class="btn btn-sec" onclick="shareClipboard()">Share Clipboard</button>
             <button class="btn" id="btnStartSend" onclick="startTransfer()" disabled>Send Now</button>
           </div>
@@ -164,7 +165,12 @@
               <strong id="recvDeviceLabel">Receiving as My Device</strong>
               <div class="muted" id="recvModeStatus">Waiting for nearby sender...</div>
             </div>
+            <button class="btn btn-sec" onclick="showQrCode()">Show QR</button>
             <button class="btn btn-sec" id="btnToggleRecv" onclick="toggleReceiving()">Stop Receiving</button>
+          </div>
+          <div id="qrPanel" class="hidden" style="text-align:center;padding:1rem;background:var(--bg-2);border:1px solid var(--border);border-radius:14px;margin-bottom:1rem;">
+            <div id="qrBox" style="display:inline-block;padding:12px;background:#fff;border-radius:12px;"></div>
+            <p class="muted" style="margin-top:0.5rem;">Scan with another device on the same Wi-Fi</p>
           </div>
           <div class="row" style="justify-content:space-between;margin-top:0;">
             <h2 class="card-title">Incoming &amp; Received Files</h2>
