@@ -37,3 +37,4 @@ app.on("window-all-closed", () => {
   if (companionProc) companionProc.kill();
   if (process.platform !== "darwin") app.quit();
 });
+
