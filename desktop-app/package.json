@@ -1,0 +1,30 @@
+{
+  "name": "localshare-desktop",
+  "version": "1.0.0",
+  "description": "LocalShare Desktop App for Windows and macOS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.gonixstudio.localshare",
+    "productName": "LocalShare",
+    "files": [
+      "main.js",
+      "../web/**/*",
+      "../desktop-companion/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
