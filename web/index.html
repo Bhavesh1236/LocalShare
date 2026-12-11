@@ -51,6 +51,7 @@
           <div class="pill"><span class="status-dot" id="connDot"></span><span id="connText">Ready to share</span></div>
         </div>
         <div class="topbar-right">
+          <button class="btn btn-sec hidden" id="btnInstallPwa" onclick="installPwa()">Install App</button>
           <button class="icon-btn" onclick="cycleTheme()" title="Switch Theme" aria-label="Switch Theme">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           </button>
@@ -189,15 +190,19 @@
         <div class="card">
           <div class="row" style="justify-content:space-between;margin-top:0;margin-bottom:0.75rem;">
             <h2 class="card-title" style="margin:0;">Chat</h2>
-            <input type="search" id="chatSearch" placeholder="Search messages..." oninput="renderChat()" style="max-width:200px;margin:0;" />
+            <div class="row" style="margin:0;">
+              <button class="btn btn-sec" onclick="startCall(false)" title="Voice Call">Voice Call</button>
+              <button class="btn btn-sec" onclick="startCall(true)" title="Video Call">Video Call</button>
+              <input type="search" id="chatSearch" placeholder="Search messages..." oninput="renderChat()" style="max-width:160px;margin:0;" />
+            </div>
           </div>
           <div class="chat-box" id="chatBox"></div>
           <div id="typingInd" class="muted" style="min-height:1.2rem;margin-top:0.35rem;"></div>
           <div id="replyPreview" class="muted hidden" style="margin-top:0.25rem;"></div>
           <div class="row" style="margin-top:0.5rem;">
             <input type="text" id="chatInput" placeholder="Type a message..." style="flex:1;margin:0;" oninput="sendTyping()" onkeydown="if(event.key==='Enter')sendChat()" />
+            <button class="btn btn-sec" id="btnVoiceRec" onclick="toggleVoiceNote()" title="Record Voice Message">Mic</button>
             <button class="btn btn-sec" onclick="addEmoji('👍')">👍</button>
-            <button class="btn btn-sec" onclick="addEmoji('🎉')">🎉</button>
             <button class="btn btn-sec" onclick="chatFile.click()" title="Attach File">Attach</button>
             <button class="btn" onclick="sendChat()">Send</button>
           </div>
@@ -297,6 +302,19 @@
       <input type="text" id="onboardName" placeholder="e.g. Alex's Phone" />
       <div class="row" style="margin-top:1rem;">
         <button class="btn" style="width:100%;" onclick="completeOnboarding()">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call Modal -->
+  <div id="callModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.75);display:grid;place-items:center;z-index:210;padding:1rem;">
+    <div class="card" style="max-width:440px;width:100%;margin:0;text-align:center;">
+      <h2 class="card-title" id="callTitle">Calling...</h2>
+      <p class="muted" id="callTimer">00:00</p>
+      <video id="remoteVideo" autoplay playsinline style="width:100%;border-radius:12px;background:#000;margin-top:0.75rem;max-height:240px;" class="hidden"></video>
+      <div class="row" style="justify-content:center;margin-top:1rem;">
+        <button class="btn btn-sec" id="btnMuteMic" onclick="toggleMute()">Mute</button>
+        <button class="btn btn-danger" onclick="endCall()">End Call</button>
       </div>
     </div>
   </div>

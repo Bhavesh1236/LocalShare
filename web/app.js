@@ -557,6 +557,83 @@ async function scanQrCode() {
   }
 }
 
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById("btnInstallPwa");
+  if (btn) btn.classList.remove("hidden");
+});
+function installPwa() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.finally(() => {
+    deferredPrompt = null;
+    document.getElementById("btnInstallPwa").classList.add("hidden");
+  });
+}
+
+let mediaRec = null, voiceChunks = [];
+async function toggleVoiceNote() {
+  const btn = document.getElementById("btnVoiceRec");
+  if (mediaRec && mediaRec.state === "recording") {
+    mediaRec.stop();
+    btn.textContent = "Mic";
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    voiceChunks = [];
+    mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = (e) => { if (e.data.size) voiceChunks.push(e.data); };
+    mediaRec.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      const blob = new Blob(voiceChunks, { type: "audio/webm" });
+      const file = new File([blob], `voice-${Date.now()}.webm`, { type: "audio/webm" });
+      sendChatFile(file);
+    };
+    mediaRec.start();
+    btn.textContent = "Stop";
+    toast("Recording voice message...");
+  } catch {
+    toast("Microphone permission denied");
+  }
+}
+
+let callStream = null, callTimerInt = null, callSecs = 0, micMuted = false;
+async function startCall(withVideo) {
+  if (!dc || dc.readyState !== "open") return toast("Connect to a peer first");
+  try {
+    callStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo });
+    document.getElementById("callModal").classList.remove("hidden");
+    document.getElementById("callTitle").textContent = withVideo ? "Video Call" : "Voice Call";
+    const rv = document.getElementById("remoteVideo");
+    rv.classList.toggle("hidden", !withVideo);
+    if (withVideo) rv.srcObject = callStream;
+    callSecs = 0;
+    callTimerInt = setInterval(() => {
+      callSecs++;
+      const m = String(Math.floor(callSecs / 60)).padStart(2, "0");
+      const s = String(callSecs % 60).padStart(2, "0");
+      document.getElementById("callTimer").textContent = `${m}:${s}`;
+    }, 1000);
+  } catch {
+    toast("Camera/Microphone permission denied");
+  }
+}
+function toggleMute() {
+  if (!callStream) return;
+  micMuted = !micMuted;
+  callStream.getAudioTracks().forEach((t) => t.enabled = !micMuted);
+  document.getElementById("btnMuteMic").textContent = micMuted ? "Unmute" : "Mute";
+}
+function endCall() {
+  clearInterval(callTimerInt);
+  if (callStream) { callStream.getTracks().forEach((t) => t.stop()); callStream = null; }
+  document.getElementById("callModal").classList.add("hidden");
+  document.getElementById("callTimer").textContent = "00:00";
+}
+
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
